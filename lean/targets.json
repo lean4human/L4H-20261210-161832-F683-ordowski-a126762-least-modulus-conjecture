@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-161832-F683-ordowski-a126762-least-modulus-conjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $a(n)$ be the least integer $k>n$ satisfying $n^k\\equiv n\\pmod{k}$, as in OEIS A126762.\n\nOrdowski conjectured that for every positive integer $n$, the same $a(n)$ is the least integer $k>n$ satisfying\n$$\nn^{k-1}\\equiv 1\\pmod{k}.\n$$",
+          "title": "Ordowski’s least modulus conjecture for OEIS A126762",
+          "value": "The conjecture asks whether changing the exponent and residue in the defining congruence preserves the least admissible modulus for every positive index."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，令 $a(n)$ 为满足 $n^k\\equiv n\\pmod{k}$ 的最小整数 $k>n$，即 OEIS A126762 所定义的数列项。\n\nOrdowski 猜想，对每个正整数 $n$，同一个 $a(n)$ 也是满足下式的最小整数 $k>n$。\n$$\nn^{k-1}\\equiv 1\\pmod{k}.\n$$",
+          "title": "Ordowski 关于 OEIS A126762 最小模数的猜想",
+          "value": "该猜想询问，改变定义同余式的指数及余数后，最小可用模数是否对每个正整数指标都保持相同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Thomas Ordowski"
+        ],
+        "locator": "OEIS A126762, COMMENTS, Thomas Ordowski’s comment dated August 3, 2018, beginning “a(n) is the smallest number”. The entry heading and OFFSET give the definition and the starting index.",
+        "path": "README.md",
+        "prior_credit": "Alexander Adamchuk is credited with OEIS A126762 in 2007. Thomas Ordowski posed the conjecture in his comment dated August 3, 2018. Harvey P. Dale’s linked table lists $a(363)=366$. Trureturing’s cited Lean declaration certifies that least modulus and shows that it fails the second congruence, refuting the universal conjecture.",
+        "revision": "2077d487193d1be4cab24ef23fd0c7fb08b11035",
+        "sha256": "0d671e2b2bb19d72403beca3bbeb66c310182d105f2d400466c3f4e86e05c63f"
+      },
+      "state": "preparing",
+      "target_digest": "1a4aa21fd065ebed307d2dac4fc8f155627bbde7a1d86f0b3f002b3f1b72cc2d"
+    }
+  }
 }
