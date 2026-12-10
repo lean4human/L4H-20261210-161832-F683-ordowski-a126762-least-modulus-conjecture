@@ -24,6 +24,30 @@
           "value": "该猜想询问，改变定义同余式的指数及余数后，最小可用模数是否对每个正整数指标都保持相同。"
         }
       },
+      "review": {
+        "boundary_cases": "The offset includes index one. Moduli start at n + 1, which makes them at least two and keeps j - 1 positive.",
+        "correspondence": {
+          "conclusion": "The same k must be a shifted witness and be less than or equal to every shifted witness, at every positive index.",
+          "correspondence": "The strict bound n < j appears in both sets. Modulo equality formalizes both congruences and the two IsLeast terms retain the direction of the least-element transfer.",
+          "definitions": "The first set uses remainder n with exponent equal to the modulus. The second uses remainder one and exponent equal to its modulus minus one. IsLeast expresses membership and minimality.",
+          "hypotheses": "The sequence index is positive and the modulus exceeds it. Any candidate k that is least for the defining congruence satisfies the premise.",
+          "reviewer": "site-review-Thuq2Pxpt1bGGCE7PKuD2w-3dCxoGjDW_cRVkc9jKao",
+          "scope": "The source poses one universal least-modulus conjecture. Coprimality is a stated consequence. The later fixed declaration addresses the entire universal claim by counterexample.",
+          "source_statement": "The frozen statement follows the OEIS A126762 heading, the offset at one and Ordowski’s signed comment of August 3, 2018. He conjectured that the same value is least for the shifted congruence."
+        },
+        "dependencies": "The target imports Mathlib and uses natural powers, remainders, ordinary order and IsLeast. Fermat’s congruence and well-ordering justify correspondence with the defined sequence.",
+        "domains": "Indices are positive integers. Candidate moduli exceed the index, so the natural number binders capture exactly the eligible integer values.",
+        "evidence": {
+          "audit_sha256": "93d145d14f8ecefba520fe96c7d0bcd61c4896f140f8c937cf21192b11f5dda7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8b19750e1c1099833a788f2cf6147e22ae5b32cb2b6f71a6b5cab375f572abc9"
+        },
+        "nonvacuity": "At each positive n a prime greater than n gives a defining witness by Fermat’s congruence. A nonempty set of natural numbers has a least element, so the antecedent has an instance at every index.",
+        "preparer": "site-publication-2077d487193d1be4cab24ef23fd0c7fb08b11035",
+        "reviewer": "site-review-Thuq2Pxpt1bGGCE7PKuD2w-3dCxoGjDW_cRVkc9jKao",
+        "source_sha256": "0d671e2b2bb19d72403beca3bbeb66c310182d105f2d400466c3f4e86e05c63f",
+        "target_digest": "1a4aa21fd065ebed307d2dac4fc8f155627bbde7a1d86f0b3f002b3f1b72cc2d"
+      },
       "source": {
         "authors": [
           "Thomas Ordowski"
@@ -34,7 +58,7 @@
         "revision": "2077d487193d1be4cab24ef23fd0c7fb08b11035",
         "sha256": "0d671e2b2bb19d72403beca3bbeb66c310182d105f2d400466c3f4e86e05c63f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1a4aa21fd065ebed307d2dac4fc8f155627bbde7a1d86f0b3f002b3f1b72cc2d"
     }
   }
