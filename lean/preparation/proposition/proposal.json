@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The index $n$ is a positive integer, and the candidate moduli are integers $k>n$.",
+      "id": "positive-index-and-candidate-domain",
+      "lean_fragment": "∀ n k : ℕ, 1 ≤ n →\n    IsLeast {j : ℕ | n < j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfying $n^k\\equiv n\\pmod{k}$",
+      "id": "defining-congruence",
+      "lean_fragment": "n < j ∧ n ^ j % j = n % j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $a(n)$ be the least integer $k>n$ satisfying $n^k\\equiv n\\pmod{k}$",
+      "id": "first-least-modulus",
+      "lean_fragment": "IsLeast {j : ℕ | n < j ∧ n ^ j % j = n % j} k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n^{k-1}\\equiv 1\\pmod{k}.",
+      "id": "shifted-congruence",
+      "lean_fragment": "n < j ∧ n ^ (j - 1) % j = 1 % j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Ordowski conjectured that for every positive integer $n$, the same $a(n)$ is the least integer $k>n$ satisfying\n$$\nn^{k-1}\\equiv 1\\pmod{k}.\n$$",
+      "id": "same-least-modulus",
+      "lean_fragment": "    IsLeast {j : ℕ | n < j ∧ n ^ j % j = n % j} k →\n    IsLeast {j : ℕ | n < j ∧ n ^ (j - 1) % j = 1 % j} k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2077d487193d1be4cab24ef23fd0c7fb08b11035",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the transfer between two least-element predicates over admissible moduli. It binds every positive index and carries the same witness into the shifted condition.",
+      "credit": "Alexander Adamchuk is credited for the 2007 sequence entry. Thomas Ordowski posed the conjecture in the 2018 comment. Harvey P. Dale supplied the linked table, and the fixed Trureturing declaration gives the complete formal refutation.",
+      "motivation": "The conjecture asks whether reducing the exponent by one and changing the right-hand residue to one preserves the least admissible modulus of OEIS A126762 at every positive index.",
+      "statement": "For a positive integer $n$, let $a(n)$ be the least integer $k>n$ satisfying $n^k\\equiv n\\pmod{k}$, as in OEIS A126762.\n\nOrdowski conjectured that for every positive integer $n$, the same $a(n)$ is the least integer $k>n$ satisfying\n$$\nn^{k-1}\\equiv 1\\pmod{k}.\n$$",
+      "title": "Ordowski’s least modulus conjecture for OEIS A126762"
+    },
+    "zh": {
+      "contribution": "Lean 目标用两个集合的最小元刻画这一猜想。对每个正整数指标，第一组的最小模数也应是第二组的最小元。",
+      "credit": "Alexander Adamchuk 于 2007 年提交数列条目。Thomas Ordowski 于 2018 年在署名评论中提出猜想。Harvey P. Dale 提供数表，固定版本的 Trureturing 声明给出完整形式化否证。",
+      "motivation": "该猜想询问将定义同余的指数减一并把右侧余数换成一后，OEIS A126762 在每个正整数指标上的最小候选模数是否保持相同。",
+      "statement": "对正整数 $n$，令 $a(n)$ 为满足 $n^k\\equiv n\\pmod{k}$ 的最小整数 $k>n$，即 OEIS A126762 所定义的数列项。\n\nOrdowski 猜想，对每个正整数 $n$，同一个 $a(n)$ 也是满足下式的最小整数 $k>n$。\n$$\nn^{k-1}\\equiv 1\\pmod{k}.\n$$",
+      "title": "Ordowski 关于 OEIS A126762 最小模数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-161832-F683-ordowski-a126762-least-modulus-conjecture",
+  "review_scope": {
+    "boundary_cases": "The offset includes index one. Moduli start at n + 1, which makes them at least two and keeps j - 1 positive.",
+    "correspondence": {
+      "conclusion": "The same k must be a shifted witness and be less than or equal to every shifted witness, at every positive index.",
+      "correspondence": "The strict bound n < j appears in both sets. Modulo equality formalizes both congruences and the two IsLeast terms retain the direction of the least-element transfer.",
+      "definitions": "The first set uses remainder n with exponent equal to the modulus. The second uses remainder one and exponent equal to its modulus minus one. IsLeast expresses membership and minimality.",
+      "hypotheses": "The sequence index is positive and the modulus exceeds it. Any candidate k that is least for the defining congruence satisfies the premise.",
+      "reviewer": "site-review-Thuq2Pxpt1bGGCE7PKuD2w-3dCxoGjDW_cRVkc9jKao",
+      "scope": "The source poses one universal least-modulus conjecture. Coprimality is a stated consequence. The later fixed declaration addresses the entire universal claim by counterexample.",
+      "source_statement": "The frozen statement follows the OEIS A126762 heading, the offset at one and Ordowski’s signed comment of August 3, 2018. He conjectured that the same value is least for the shifted congruence."
+    },
+    "dependencies": "The target imports Mathlib and uses natural powers, remainders, ordinary order and IsLeast. Fermat’s congruence and well-ordering justify correspondence with the defined sequence.",
+    "domains": "Indices are positive integers. Candidate moduli exceed the index, so the natural number binders capture exactly the eligible integer values.",
+    "nonvacuity": "At each positive n a prime greater than n gives a defining witness by Fermat’s congruence. A nonempty set of natural numbers has a least element, so the antecedent has an instance at every index.",
+    "preparer": "site-publication-2077d487193d1be4cab24ef23fd0c7fb08b11035",
+    "reviewer": "site-review-Thuq2Pxpt1bGGCE7PKuD2w-3dCxoGjDW_cRVkc9jKao",
+    "source_sha256": "0d671e2b2bb19d72403beca3bbeb66c310182d105f2d400466c3f4e86e05c63f",
+    "target_digest": "1a4aa21fd065ebed307d2dac4fc8f155627bbde7a1d86f0b3f002b3f1b72cc2d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thomas Ordowski"
+    ],
+    "locator": "OEIS A126762, COMMENTS, Thomas Ordowski’s comment dated August 3, 2018, beginning “a(n) is the smallest number”. The entry heading and OFFSET give the definition and the starting index.",
+    "path": "README.md",
+    "prior_credit": "Alexander Adamchuk is credited with OEIS A126762 in 2007. Thomas Ordowski posed the conjecture in his comment dated August 3, 2018. Harvey P. Dale’s linked table lists $a(363)=366$. Trureturing’s cited Lean declaration certifies that least modulus and shows that it fails the second congruence, refuting the universal conjecture.",
+    "revision": "2077d487193d1be4cab24ef23fd0c7fb08b11035",
+    "sha256": "0d671e2b2bb19d72403beca3bbeb66c310182d105f2d400466c3f4e86e05c63f"
+  },
+  "source_digest": "0d671e2b2bb19d72403beca3bbeb66c310182d105f2d400466c3f4e86e05c63f",
+  "sources": {
+    "README.md": {
+      "sha256": "0d671e2b2bb19d72403beca3bbeb66c310182d105f2d400466c3f4e86e05c63f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 1 ≤ n →\n    IsLeast {j : ℕ | n < j ∧ n ^ j % j = n % j} k →\n    IsLeast {j : ℕ | n < j ∧ n ^ (j - 1) % j = 1 % j} k\n",
+    "state": "preparing",
+    "target_digest": "1a4aa21fd065ebed307d2dac4fc8f155627bbde7a1d86f0b3f002b3f1b72cc2d"
+  },
+  "target_id": "proposition"
+}
