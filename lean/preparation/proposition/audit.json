@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The OEIS offset begins at one. Each eligible modulus is at least two because it strictly exceeds the positive index.",
+      "clause": "positive-index-and-candidate-domain",
+      "conclusion": "The implication applies to the same k at a given n. First-set membership of k forces that candidate to exceed the index.",
+      "definitions": "An integer modulus greater than a positive integer n is itself positive. The natural candidates j with n < j therefore include exactly the eligible integer moduli.",
+      "dependencies": "Natural order agrees with integer order on these positive indices and moduli. The OEIS OFFSET supplies the index convention.",
+      "hypotheses": "The global positivity premise precedes both least-element assertions. Both witness predicates retain the strict lower bound on the modulus.",
+      "nonvacuity": "At index one, the least possible modulus two satisfies the defining congruence. At each positive index, a prime greater than that index gives a defining witness.",
+      "quantifiers": "The binders range over every natural n and prospective least witness k. The premise 1 ≤ n restricts the index to the positive integers.",
+      "scope_and_credit": "The OEIS entry and Thomas Ordowski’s 2018 comment give the positive-index convention and the strict bound. Adamchuk is credited for the sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one and candidate modulus two, the first predicate compares remainders modulo two. All eligible candidates are positive divisors for the remainder operation.",
+      "clause": "defining-congruence",
+      "conclusion": "Membership in the defining set requires the strict bound and the same remainder for n to the candidate power and for n itself modulo the candidate.",
+      "definitions": "Equality of natural remainders encodes congruence modulo j. Because n < j, the remainder n % j equals n, as in the OEIS heading.",
+      "dependencies": "Natural exponentiation and positive-divisor remainder give the stated congruence. The set predicate supplies the definition directly.",
+      "hypotheses": "The same candidate j occurs as exponent and divisor, and the strict bound n < j applies to the defining set before its least element is taken.",
+      "nonvacuity": "A prime p greater than n satisfies Fermat’s congruence that n to the power p is congruent to n modulo p. Thus the defining set contains p.",
+      "quantifiers": "At each positive index n the defining predicate tests every candidate modulus j. The source names the candidate k and the Lean set uses j.",
+      "scope_and_credit": "The defining congruence comes from the A126762 heading and is restated mathematically in Ordowski’s comment as the premise of the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The candidate n + 1 is eligible for testing. The order condition admits equality at the least witness and excludes any smaller witness.",
+      "clause": "first-least-modulus",
+      "conclusion": "The implication premise identifies k with the uniquely determined A126762 value at n. The conclusion uses that same k.",
+      "definitions": "IsLeast asserts membership of k in the first set and the inequality k ≤ j for every j in that set. Together they characterize a(n).",
+      "dependencies": "The equivalence uses the order-theoretic meaning of IsLeast and the existence of the sequence value from well-ordering and prime witnesses.",
+      "hypotheses": "The antecedent uses the defining congruence and the strict bound on its moduli. It includes both membership and the pointwise order bound.",
+      "nonvacuity": "Prime witnesses and Fermat’s congruence give a defining witness for each positive n. Well-ordering of the naturals then gives a least one.",
+      "quantifiers": "After fixing n, the binder over k allows every prospective least witness. The order condition inside IsLeast compares against every defining candidate j.",
+      "scope_and_credit": "The antecedent formalizes the definition of the sequence credited to Alexander Adamchuk. Ordowski conjectured the transfer to the shifted set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound j ≥ 2 ensures a positive shifted exponent and a genuine residue one. At n = 1 and j = 2, the shifted exponent is one.",
+      "clause": "shifted-congruence",
+      "conclusion": "Membership in the shifted set requires that exponentiation of n to the power j - 1 gives remainder one on division by j.",
+      "definitions": "The parenthesized exponent j - 1 is the entire exponent. With j ≥ 2, natural subtraction gives the intended positive integer and 1 % j equals 1.",
+      "dependencies": "Remainder equality expresses the congruence modulo the candidate j, and the strict bound keeps natural subtraction in the positive range.",
+      "hypotheses": "The shifted condition keeps n < j and fixes the exponent to j - 1 and the right-hand residue to one, as in the signed OEIS comment.",
+      "nonvacuity": "A prime p > n is coprime to n, so Fermat’s little theorem gives the shifted congruence at p and supplies a shifted witness.",
+      "quantifiers": "For each positive n and every candidate modulus j, the shifted set tests the proposed exponent and right-hand residue at that same modulus.",
+      "scope_and_credit": "Ordowski’s signed 2018 comment supplies the exponent shift and residue one. The comment presents coprimality as a consequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index is included and membership forces k > n. Failure of shifted membership at any first least k falsifies the shifted least-element assertion.",
+      "clause": "same-least-modulus",
+      "conclusion": "The sequence value itself must belong to the second set and be minimal there. That is the direction of the assertion in the OEIS comment.",
+      "definitions": "The two IsLeast terms use distinct congruence predicates with the same strict modulus bound. Each requires membership and comparison with every member of its set.",
+      "dependencies": "The two least-element predicates are sufficient to express the original extremal assertion. The fixed Trureturing theorem addresses the negation of this whole claim.",
+      "hypotheses": "Index positivity and the first least-element property are the antecedents. The same witness k appears in the second least-element assertion.",
+      "nonvacuity": "Prime witnesses and well-ordering give a first least modulus for every positive n. At each index the implication therefore has an antecedent instance.",
+      "quantifiers": "The implication holds for every positive n and each first least k, and compares that same k against every shifted candidate.",
+      "scope_and_credit": "Thomas Ordowski proposed the universal assertion in 2018. The fixed Trureturing declaration supplies a complete refutation at index 363.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8b19750e1c1099833a788f2cf6147e22ae5b32cb2b6f71a6b5cab375f572abc9",
+  "repository": "lean4human/L4H-20261210-161832-F683-ordowski-a126762-least-modulus-conjecture",
+  "reviewer_operation": "site-review-Thuq2Pxpt1bGGCE7PKuD2w-3dCxoGjDW_cRVkc9jKao",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS heading and OFFSET identify the defining congruence and its index domain. Ordowski’s signed comment supplies the strict modulus bound and the second congruence, with the same least value. The audited clauses cover the index and modulus domains, the two exact congruences, both least-element conditions and the transfer direction. The final coprimality sentence follows because a power congruent to one modulo an admissible modulus requires a base coprime to that modulus. The adjacent identity, finite comparison, linked table and sequence cross-references supply background. The later Trureturing result refutes the full transfer.",
+  "source_digest": "0d671e2b2bb19d72403beca3bbeb66c310182d105f2d400466c3f4e86e05c63f",
+  "target_id": "proposition"
+}
